@@ -1,0 +1,12 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ImportSource",
+    "pages/ArticleDetail",
+    "pages/Forum",
+    "pages/ForumMessages",
+    "pages/Settings",
+    "pages/Favorites",
+    "pages/About"
+  ]
+}

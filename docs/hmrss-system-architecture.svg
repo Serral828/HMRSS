@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#23324d"/>
+    </marker>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#101828" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .bg { fill: #f6f8fb; }
+      .title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 36px; font-weight: 700; fill: #172033; }
+      .subtitle { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 16px; fill: #667085; }
+      .section-title { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 25px; font-weight: 700; fill: #172033; }
+      .label { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #1d2939; }
+      .small { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 14px; fill: #475467; }
+      .note { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 15px; fill: #344054; }
+      .card { fill: #ffffff; stroke: #d8e0ec; stroke-width: 1.4; filter: url(#shadow); }
+      .local { fill: #eef7ff; stroke: #86c5ff; }
+      .server { fill: #f5f0ff; stroke: #b9a0ff; }
+      .external { fill: #fff1f1; stroke: #ee9a9a; }
+      .service { fill: #f2f8f2; stroke: #8bcf9b; }
+      .storage { fill: #fff8e8; stroke: #f2c66d; }
+      .system { fill: #edf4ff; stroke: #9ab9ee; }
+      .flow { fill: none; stroke: #23324d; stroke-width: 3; marker-end: url(#arrow); stroke-linecap: round; }
+      .flow-soft { fill: none; stroke: #667085; stroke-width: 2.4; stroke-dasharray: 8 8; marker-end: url(#arrow); stroke-linecap: round; }
+      .flow-label { fill: #23324d; }
+      .flow-label-text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff; }
+      .legend { fill: #ffffff; stroke: #d8e0ec; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000"/>
+  <text class="title" x="70" y="70">HMRSS 系统架构图</text>
+  <text class="subtitle" x="70" y="102">本地 HarmonyOS 软件、Debian 云服务器、SQLite 数据库与外部 RSS / AI 服务的关系</text>
+
+  <rect class="card local" x="60" y="155" width="500" height="650" rx="24"/>
+  <text class="section-title" x="95" y="202">本地软件：HarmonyOS App</text>
+  <text class="subtitle" x="95" y="228">ArkTS / ETS，运行在用户手机端</text>
+
+  <rect class="card" x="95" y="260" width="430" height="130" rx="16"/>
+  <text class="label" x="125" y="298">页面层</text>
+  <text class="small" x="125" y="330">首页、导入源、文章详情、设置、收藏、关于</text>
+  <text class="small" x="125" y="358">RSS 论坛、论坛消息、套餐购买/获取入口</text>
+
+  <rect class="card service" x="95" y="420" width="430" height="150" rx="16"/>
+  <text class="label" x="125" y="458">业务服务层</text>
+  <text class="small" x="125" y="490">RssService / RssStore：RSS 拉取、解析、列表缓存</text>
+  <text class="small" x="125" y="518">ArticleContentService：原网页正文提取</text>
+  <text class="small" x="125" y="546">AiSummaryService / AiPlanService / ForumService</text>
+
+  <rect class="card storage" x="95" y="600" width="430" height="112" rx="16"/>
+  <text class="label" x="125" y="638">本地 Preferences</text>
+  <text class="small" x="125" y="670">RSS 地址、主题、收藏、模型配置、个人 API Key</text>
+  <text class="small" x="125" y="698">套餐 token、论坛 token、用户名、头像等轻量信息</text>
+
+  <rect class="card system" x="95" y="735" width="430" height="50" rx="16"/>
+  <text class="label" x="125" y="767">设备能力：系统朗读 CoreSpeechKit、剪切板转发</text>
+
+  <rect class="card server" x="655" y="155" width="430" height="650" rx="24"/>
+  <text class="section-title" x="690" y="202">云服务器：Debian 11.1</text>
+  <text class="subtitle" x="690" y="228">server.js：Node.js Express 服务，端口 3000</text>
+
+  <rect class="card" x="690" y="260" width="360" height="110" rx="16"/>
+  <text class="label" x="720" y="298">基础服务</text>
+  <text class="small" x="720" y="330">CORS、JSON 请求、健康检查 /api/health</text>
+  <text class="small" x="720" y="358">JWT 鉴权、bcrypt 密码加密</text>
+
+  <rect class="card" x="690" y="400" width="170" height="142" rx="16"/>
+  <text class="label" x="720" y="438">套餐接口</text>
+  <text class="small" x="720" y="470">注册 / 登录</text>
+  <text class="small" x="720" y="498">套餐状态</text>
+  <text class="small" x="720" y="526">获取包月套餐</text>
+
+  <rect class="card" x="880" y="400" width="170" height="142" rx="16"/>
+  <text class="label" x="910" y="438">AI 代理</text>
+  <text class="small" x="910" y="470">文章总结</text>
+  <text class="small" x="910" y="498">中英翻译</text>
+  <text class="small" x="910" y="526">记录使用次数</text>
+
+  <rect class="card" x="690" y="572" width="360" height="102" rx="16"/>
+  <text class="label" x="720" y="610">RSS 论坛接口</text>
+  <text class="small" x="720" y="642">帖子、评论、点赞、点踩、消息提醒、用户资料</text>
+
+  <rect class="card storage" x="690" y="705" width="360" height="80" rx="16"/>
+  <text class="label" x="720" y="740">SQLite：hmrss.db</text>
+  <text class="small" x="720" y="768">users、usage_logs、posts、comments、votes</text>
+
+  <rect class="card external" x="1210" y="155" width="330" height="650" rx="24"/>
+  <text class="section-title" x="1245" y="202">外部资源 / 第三方服务</text>
+  <text class="subtitle" x="1245" y="228">由 App 或云服务器按场景调用</text>
+
+  <rect class="card" x="1245" y="272" width="260" height="98" rx="16"/>
+  <text class="label" x="1275" y="310">RSS 源站点</text>
+  <text class="small" x="1275" y="342">第三方 RSS / Atom 地址</text>
+
+  <rect class="card" x="1245" y="420" width="260" height="98" rx="16"/>
+  <text class="label" x="1275" y="458">原文网页</text>
+  <text class="small" x="1275" y="490">文章详情页阅读模式正文提取</text>
+
+  <rect class="card" x="1245" y="568" width="260" height="112" rx="16"/>
+  <text class="label" x="1275" y="606">SiliconFlow API</text>
+  <text class="small" x="1275" y="638">AI 总结、AI 翻译</text>
+  <text class="small" x="1275" y="666">支持个人 API 直连或服务器代理</text>
+
+  <path class="flow" d="M 560 472 L 655 472"/>
+  <rect class="flow-label" x="580" y="437" width="62" height="28" rx="14"/>
+  <text class="flow-label-text" x="596" y="456">套餐</text>
+
+  <path class="flow" d="M 560 625 L 655 625"/>
+  <rect class="flow-label" x="575" y="590" width="76" height="28" rx="14"/>
+  <text class="flow-label-text" x="590" y="609">论坛</text>
+
+  <path class="flow" d="M 1085 470 L 1210 624"/>
+  <rect class="flow-label" x="1118" y="532" width="88" height="28" rx="14"/>
+  <text class="flow-label-text" x="1133" y="551">AI 代理</text>
+
+  <path class="flow-soft" d="M 560 328 C 760 210, 1000 210, 1245 320"/>
+  <rect class="flow-label" x="882" y="205" width="88" height="28" rx="14"/>
+  <text class="flow-label-text" x="897" y="224">RSS 拉取</text>
+
+  <path class="flow-soft" d="M 560 510 C 760 510, 1010 492, 1245 470"/>
+  <rect class="flow-label" x="872" y="475" width="88" height="28" rx="14"/>
+  <text class="flow-label-text" x="887" y="494">正文提取</text>
+
+  <path class="flow-soft" d="M 560 548 C 760 700, 1020 724, 1245 638"/>
+  <rect class="flow-label" x="862" y="700" width="116" height="28" rx="14"/>
+  <text class="flow-label-text" x="877" y="719">个人 API 直连</text>
+
+  <rect class="legend" x="60" y="850" width="1480" height="100" rx="18"/>
+  <text class="label" x="95" y="888">读图方式</text>
+  <text class="note" x="95" y="920">左侧是用户手机里的 HMRSS App：负责页面展示、RSS 阅读、文章详情、个人 API 模式、本地朗读和本地轻量存储。</text>
+  <text class="note" x="95" y="946">中间是 Debian 云服务器：server.js 提供账号、套餐、AI 代理和论坛接口，数据保存到 SQLite。右侧是外部 RSS、网页与 SiliconFlow。</text>
+</svg>
