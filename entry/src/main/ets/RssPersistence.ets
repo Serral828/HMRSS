@@ -112,7 +112,8 @@ export function saveStoredThemeMode(themeMode: string): void {
 
   try {
     rssPreferences.putSync(THEME_KEY, themeMode);
-    rssPreferences.flushSync();
+    rssPreferences.flush().catch(() => {
+    });
   } catch (error) {
   }
 }
